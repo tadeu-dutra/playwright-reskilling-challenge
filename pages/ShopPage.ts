@@ -67,8 +67,6 @@ export class ShopPage {
         await this.page.goto('/shop');
         for (const product of products) {
             await this.page.locator(`.products [data-success_message*="${product.product}"]`).click();
-            console.log(`Product added to cart: ${product.product}`);
-            console.log(`.products [data-success_message*="${product.product}"] + .added_to_cart`);
             await expect(this.page.locator(`.products [data-success_message*="${product.product}"] + .added_to_cart`)).toBeVisible();
         }
     }

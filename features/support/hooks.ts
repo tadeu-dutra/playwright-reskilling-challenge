@@ -3,10 +3,7 @@ import { chromium } from 'playwright';
 import { Before, After, AfterStep, Status }  from '@cucumber/cucumber';
 import { PageObjectsManager } from '../../pages/PageObjectsManager';
 
-console.log('HOOK FILE LOADED');
-
 Before(async function () {
-    console.log('BEFORE HOOK EXECUTED');
 
     this.browser = await chromium.launch({ headless: false });
     this.context = await this.browser.newContext({ baseURL: process.env.BASE_URL! });
