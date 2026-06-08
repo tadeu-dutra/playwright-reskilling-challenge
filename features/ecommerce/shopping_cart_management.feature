@@ -19,3 +19,14 @@ Feature: Shopping Cart Management
     When I click "Add to cart" on PDP
     Then the cart icon in header should update with item count
     And I should see a confirmation message
+
+  @ecommerce @cart @positive
+  Scenario: View cart contents
+    Given I have added 2 products to my cart
+    When I navigate to the cart page
+    Then I should see 2 added items with details
+    And I should see 2 product images
+    And I should see 2 product names and prices
+    And I should see 2 quantity selectors
+    And I should see 2 remove item buttons
+

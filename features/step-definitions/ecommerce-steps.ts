@@ -37,3 +37,38 @@ Then('I should see a confirmation message', async function () {
     
     await this.productDetailsPage.verifyConfirmationMessage();
 });
+
+Given('I have added {int} products to my cart', async function (numberOfProducts) {
+    
+    await this.shopPage.addMultipleProductsToCart(numberOfProducts);
+});
+
+When('I navigate to the cart page', async function () {
+    
+    await this.shopPage.navigateToCartPage();
+});
+
+Then('I should see {int} added items with details', async function (numberOfProducts) {
+    
+    await this.cartPage.verifyTableRowsCount(numberOfProducts);
+});
+
+Then('I should see {int} product images', async function (numberOfProducts) {
+    
+    await this.cartPage.verifyProductImagesCount(numberOfProducts);
+});
+
+Then('I should see {int} product names and prices', async function (numberOfProducts) {
+
+    await this.cartPage.verifyProductNamesAndPrice(numberOfProducts);
+});
+
+Then('I should see {int} quantity selectors', async function (numberOfProducts) {
+    
+    await this.cartPage.verifyQuantitySelector(numberOfProducts);
+});
+
+Then('I should see {int} remove item buttons', async function (numberOfProducts) {
+
+    await this.cartPage.verifyRemoveProductItem(numberOfProducts);
+});

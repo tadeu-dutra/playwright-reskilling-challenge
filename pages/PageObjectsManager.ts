@@ -3,6 +3,7 @@ import { LoginPage }  from "./LoginPage";
 import { DashboardPage } from './DashboardPage';
 import { ShopPage } from "./ShopPage";
 import { ProductDetailsPage } from "./ProductDetailsPage";
+import { CartPage } from "./CartPage";
 
 /**
  * Factory for managing page objects
@@ -14,6 +15,7 @@ export class PageObjectsManager {
     dashboardPage: DashboardPage;
     shopPage: ShopPage;
     productDetailsPage: ProductDetailsPage;
+    cartPage: CartPage;
 
     constructor(page: Page) {
         this.page = page;
@@ -21,6 +23,7 @@ export class PageObjectsManager {
         this.dashboardPage = new DashboardPage(page);
         this.shopPage = new ShopPage(page);
         this.productDetailsPage = new ProductDetailsPage(page);
+        this.cartPage = new CartPage(page);
     }
 
     getLoginPage() {
@@ -37,5 +40,9 @@ export class PageObjectsManager {
 
     getProductDetailsPage() {
         return this.productDetailsPage;
+    }
+
+    getCartPage() {
+        return this.cartPage;
     }
 }
