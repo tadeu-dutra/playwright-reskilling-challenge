@@ -27,3 +27,9 @@ Feature: User Login
     When I log in with a non-existent user in the username field
     Then I should see "Invalid username" error message
     And I should remain on login page
+
+  @authentication @login @negative
+  Scenario: Login with invalid password
+    When I log in with an invalid password
+    Then I should see "Invalid password" error message
+    And I should remain on login page
