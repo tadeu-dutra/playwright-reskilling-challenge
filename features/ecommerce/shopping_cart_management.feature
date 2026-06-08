@@ -30,3 +30,13 @@ Feature: Shopping Cart Management
     And I should see 2 quantity selectors
     And I should see 2 remove item buttons
 
+  @ecommerce @cart @positive
+  Scenario: View cart contents
+    Given I have added the following products to my cart
+      | product              | price   |
+      | Canon Antique Camera | $400.00 |
+      | Headphone            | $200.00 |
+      | Toys                 | $50.00  |
+    When I navigate to the cart page
+    Then I should see the products in the cart with their details
+    And I should see the correct prices for each product

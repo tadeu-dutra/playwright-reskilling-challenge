@@ -72,3 +72,20 @@ Then('I should see {int} remove item buttons', async function (numberOfProducts)
 
     await this.cartPage.verifyRemoveProductItem(numberOfProducts);
 });
+
+Given('I have added the following products to my cart', async function (dataTable) {
+
+    const products = dataTable.hashes();
+    this.products = products;
+    await this.shopPage.addMultipleProductsToCartUsingDataTable(products);
+});
+
+Then('I should see the products in the cart with their details', async function () {
+
+    await this.cartPage.verifyProductDetails(this.products);
+});
+
+Then('I should see the correct prices for each product', async function () {
+
+    await this.cartPage.verifyProductPricesAreCorrect(this.products);
+});

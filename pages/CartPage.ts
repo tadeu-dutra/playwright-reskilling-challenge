@@ -63,4 +63,14 @@ export class CartPage {
     async verifyPriceInCart(price: string) {
         await expect(this.page.getByRole('cell', { name: `${price}` }).first()).toBeVisible();
     }
+
+    async verifyProductPricesAreCorrect(products: { product: string; price: string }[]) {
+
+        for (const product of products) {
+            const row = this.page.locator('tr.cart_item').filter({
+                hasText: product.product
+            });
+            await expect(row).toContainText(product.price);
+        }
+    }
 }
