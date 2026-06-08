@@ -21,3 +21,9 @@ Feature: User Login
     Then I should be redirected to account dashboard
     And I should see welcome message
     And login should be successful with email
+
+  @authentication @login @negative
+  Scenario: Login with invalid username
+    When I log in with a non-existent user in the username field
+    Then I should see "Invalid username" error message
+    And I should remain on login page
