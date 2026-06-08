@@ -22,7 +22,6 @@ export class DashboardPage {
     }
 
     async verifyDashboardPage() {
-        await this.page.pause();
         await expect(this.dashboardMenuItem).toBeVisible();
     }
 
