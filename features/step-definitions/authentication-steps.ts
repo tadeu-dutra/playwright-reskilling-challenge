@@ -14,3 +14,8 @@ When('I log in with valid credentials using username in the "Username or email a
 
     await this.loginPage.login(process.env.TEST_USERNAME, process.env.TEST_PASSWORD);
 });
+
+Then('I should be redirected to account dashboard', async function () {
+
+    await this.dashboardPage.verifyDashboardPage();
+});
