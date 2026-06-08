@@ -1,20 +1,23 @@
 {
     "default": {
         "paths": [
-            "tests/features/**/*.feature"
+            "features/**/*.feature"
         ],
         "requireModule": [
             "ts-node/register"
         ],
         "require": [
-            "tests/features/step-definitions/**/*.ts",
-            "tests/support/**/*.ts"
+            "support/test-config.ts",
+            "support/**/*.ts",
+            "features/step-definitions/**/*.ts",
+            "features/support/**/*.ts"
         ],
         "format": [
             "progress-bar",
             "summary",
             "html:reports/cucumber.html",
             "json:reports/cucumber.json"
-        ]
+        ],
+        "timeout": 30000
     }
 }
