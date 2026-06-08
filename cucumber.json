@@ -1,0 +1,20 @@
+{
+    "default": {
+        "paths": [
+            "tests/features/**/*.feature"
+        ],
+        "requireModule": [
+            "ts-node/register"
+        ],
+        "require": [
+            "tests/features/step-definitions/**/*.ts",
+            "tests/support/**/*.ts"
+        ],
+        "format": [
+            "progress-bar",
+            "summary",
+            "html:reports/cucumber.html",
+            "json:reports/cucumber.json"
+        ]
+    }
+}
