@@ -16,6 +16,7 @@ Before(async function () {
     this.loginPage = this.pageObjectsManager.getLoginPage();
     this.dashboardPage = this.pageObjectsManager.getDashboardPage();
     this.shopPage = this.pageObjectsManager.getShopPage();
+    this.productDetailsPage = this.pageObjectsManager.getProductDetailsPage();
 });
 
 After(async function () {

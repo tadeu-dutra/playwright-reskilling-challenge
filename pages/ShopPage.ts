@@ -1,7 +1,7 @@
 import { expect, Locator, Page } from '@playwright/test';
 
 /**
- * Page Object for Login page
+ * Page Object for Shop page
  */
 export class ShopPage {
 

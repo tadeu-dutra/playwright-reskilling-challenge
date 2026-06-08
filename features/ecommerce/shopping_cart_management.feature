@@ -11,3 +11,11 @@ Feature: Shopping Cart Management
     When I click "Add to cart" on that product
     Then the cart icon in header should update with item count
 
+  @ecommerce @cart @positive
+  Scenario: Add single product from PDP
+    Given I am on the Shop page
+    And I see a product I want to purchase
+    And I open the product details page
+    When I click "Add to cart" on PDP
+    Then the cart icon in header should update with item count
+    And I should see a confirmation message

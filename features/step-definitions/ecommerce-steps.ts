@@ -22,3 +22,18 @@ Then('the cart icon in header should update with item count', async function () 
     await this.shopPage.verifyCartCounterUpdate(updatedCartCounter.toString());
 });
 
+Given('I open the product details page', async function () {
+
+    await this.shopPage.openProductDetails();
+    await this.productDetailsPage.verifyProductSummaryIsVisible();
+});
+
+When('I click "Add to cart" on PDP', async function () {
+    
+    await this.shopPage.addProductToCart();
+});
+
+Then('I should see a confirmation message', async function () {
+    
+    await this.productDetailsPage.verifyConfirmationMessage();
+});
