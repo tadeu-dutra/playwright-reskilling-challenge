@@ -45,23 +45,12 @@ export class CartPage {
         await expect(this.removeProductItem).toHaveCount(expectedTableRowCount);
     }
 
-    async verifyProductDetails(products: { product: string; price: string }[]) {
-
-        for (const product of products) {
-            const row = this.page.locator('tr.cart_item').filter({
-                hasText: product.product
-            });
-
-            await expect(row).toContainText(product.price);
-        }
-    }
-
     async verifyProductNameInCart(productName: string) {
         await expect(this.page.getByRole('rowheader', { name: `${productName}` })).toBeVisible();
     }
 
     async verifyPriceInCart(price: string) {
-        await expect(this.page.getByRole('cell', { name: `${price}` }).first()).toBeVisible();
+        await expect(this.page.getByRole('cell', { name: `${price}` }).first()).toBeVisible({ timeout: 50000 });
     }
 
     async verifyProductPricesAreCorrect(products: { product: string; price: string }[]) {

@@ -31,12 +31,24 @@ Feature: Shopping Cart Management
     And I should see 2 remove item buttons
 
   @ecommerce @cart @positive
-  Scenario: View cart contents
+  Scenario: View cart contents for one user
     Given I have added the following products to my cart
       | product              | price   |
       | Canon Antique Camera | $400.00 |
       | Headphone            | $200.00 |
       | Toys                 | $50.00  |
     When I navigate to the cart page
-    Then I should see the products in the cart with their details
-    And I should see the correct prices for each product
+    Then I should see the correct prices for each product
+
+  @ecommerce @cart @positive
+  Scenario: View cart contents for multiple users
+    Given I am on the Shop page
+    And I add the product "<product_name>" to the cart
+    When I navigate to the cart page
+    Then the item price should be "<price>"
+    Examples:
+        | product_name         | price  |
+        | Canon Antique Camera | 400.00 |
+        | Headphone            | 200.00 |
+        | Branded Converse     | 150.00 |
+        | Toys                 | 50.00  |

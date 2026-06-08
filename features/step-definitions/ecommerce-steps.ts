@@ -80,12 +80,22 @@ Given('I have added the following products to my cart', async function (dataTabl
     await this.shopPage.addMultipleProductsToCartUsingDataTable(products);
 });
 
-Then('I should see the products in the cart with their details', async function () {
-
-    await this.cartPage.verifyProductDetails(this.products);
-});
-
 Then('I should see the correct prices for each product', async function () {
 
     await this.cartPage.verifyProductPricesAreCorrect(this.products);
+});
+
+Given('I add the product {string} to the cart', async function (productName) {
+
+    await this.shopPage.addProductToCart(productName);
+});
+
+Then('I should see the details of the product {string} in the cart', async function (productName) {
+
+    await this.cartPage.verifyProductDetails(productName);
+});
+
+Then('the item price should be {string}', async function (price) {
+
+    await this.cartPage.verifyPriceInCart(price);
 });
