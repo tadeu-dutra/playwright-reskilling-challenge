@@ -1,0 +1,13 @@
+Feature: User Login
+  User Story: AUTH-002 - User Login
+  As a returning customer
+  I want to log into my account securely
+  So that I can access my saved information and purchase history
+
+  Background:
+    Given I navigate to "My Account" page
+    And I am on the login tab
+
+  @authentication @login @positive @smoke
+  Scenario: Successful login with username
+    When I log in with valid credentials using username in the "Username or email address" field
