@@ -32,6 +32,6 @@ After(async function () {
 AfterStep(async function ({ result }) {
 
     if (result.status === Status.FAILED) {
-        await this.page.screenshot({ path: `screenshot/screenshot-${Date.now()}.png` });
+        await this.page.screenshot({ path: `screenshots/screenshot-${Date.now()}.png` });
     }
 });
