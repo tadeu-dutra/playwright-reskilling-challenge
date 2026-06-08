@@ -15,8 +15,7 @@ Before(async function () {
     this.pageObjectsManager = new PageObjectsManager(this.page);
     this.loginPage = this.pageObjectsManager.getLoginPage();
     this.dashboardPage = this.pageObjectsManager.getDashboardPage();
-
-    console.log('pageObjectsManager created');
+    this.shopPage = this.pageObjectsManager.getShopPage();
 });
 
 After(async function () {

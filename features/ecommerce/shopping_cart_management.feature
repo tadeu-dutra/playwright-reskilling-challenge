@@ -1,0 +1,13 @@
+Feature: Shopping Cart Management
+  User Story: ECOM-002 - Shopping Cart Management
+  As a customer
+  I want to add products to my cart and manage the contents
+  So that I can purchase multiple items in a single transaction
+
+  @ecommerce @cart @positive
+  Scenario: Add single product from PLP
+    Given I am on the Shop page
+    And I see a product I want to purchase
+    When I click "Add to cart" on that product
+    Then the cart icon in header should update with item count
+
