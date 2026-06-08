@@ -31,3 +31,13 @@ Then('I should be logged in successfully', async function () {
     await this.dashboardPage.verifyLoginSucceeded();
 });
 
+When('I log in with valid credentials using email address in the "Username or email address" field', async function () {
+
+    await this.loginPage.login(process.env.TEST_EMAIL_ADDRESS, process.env.TEST_PASSWORD);
+});
+
+Then('login should be successful with email', async function () {
+
+    await this.dashboardPage.verifyWelcomeMessage(`Hello ${process.env.TEST_EMAIL_ADDRESS!.split("@")[0]}`);
+});
+
