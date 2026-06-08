@@ -19,3 +19,15 @@ Then('I should be redirected to account dashboard', async function () {
 
     await this.dashboardPage.verifyDashboardPage();
 });
+
+Then('I should see welcome message', async function () {
+
+    await this.dashboardPage.verifyWelcomeMessage(`Hello ${process.env.TEST_USERNAME}`);
+    await this.dashboardPage.verifyWelcomeMessage('edit your password and account details');
+});
+
+Then('I should be logged in successfully', async function () {
+
+    await this.dashboardPage.verifyLoginSucceeded();
+});
+

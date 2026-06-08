@@ -12,3 +12,6 @@ Feature: User Login
   Scenario: Successful login with username
     When I log in with valid credentials using username in the "Username or email address" field
     Then I should be redirected to account dashboard
+    And I should see welcome message
+    And I should be logged in successfully
+
