@@ -17,11 +17,11 @@ Feature: Shopping Cart Management
     And I see a product I want to purchase
     And I open the product details page
     When I click "Add to cart" on PDP
-    Then the cart icon in header should update with item count
-    And I should see a confirmation message
+    Then I should see a confirmation message
+    And the cart icon in header should update with item count
 
   @ecommerce @cart @positive
-  Scenario: View cart contents
+  Scenario: Show all details for products added to the cart
     Given I have added 2 products to my cart
     When I navigate to the cart page
     Then I should see 2 added items with details
@@ -31,7 +31,7 @@ Feature: Shopping Cart Management
     And I should see 2 remove item buttons
 
   @ecommerce @cart @positive
-  Scenario: View cart contents for one user
+  Scenario: Show the correct price for each product in the cart
     Given I have added the following products to my cart
       | product              | price   |
       | Canon Antique Camera | $400.00 |
@@ -41,11 +41,12 @@ Feature: Shopping Cart Management
     Then I should see the correct prices for each product
 
   @ecommerce @cart @positive
-  Scenario: View cart contents for multiple users
+  Scenario Outline: Show the expected price after adding a product to the cart
     Given I am on the Shop page
     And I add the product "<product_name>" to the cart
     When I navigate to the cart page
     Then the item price should be "<price>"
+
     Examples:
         | product_name         | price  |
         | Canon Antique Camera | 400.00 |

@@ -1,0 +1,27 @@
+{
+    "userData": [
+        { "valid_user1": { 
+            "username": "tadeu1", "password": "SecurePass123!", "email": "tadeu1@sdetunicorns.com" }
+        },
+        { "valid_user2": { 
+            "username": "tadeu2", "password": "SecurePass123!", "email": "tadeu2@sdetunicorns.com" } 
+        },
+        { "invalid_username": { 
+            "username": "nonexistentuser", "password": "SecurePass123!", "email": "tadeu3@sdetunicorns.com",
+            "errorMessage": "Error: The username nonexistentuser is not registered on this site. If you are unsure of your username, try your email address instead." } 
+        },
+        { "invalid_email": { 
+            "username": "tadeu3", "password": "SecurePass123!", "email": "nonexistentuser@sdetunicorns.com",
+            "errorMessage": "Unknown email address. Check again or try your username."  }
+        },
+        { "invalid_password_by_username": { 
+            "username": "tadeu3", "password": "invalidPassword", "email": "tadeu3@sdetunicorns.com",
+            "errorMessage": "Error: The password you entered for the username tadeu3 is incorrect. Lost your password?" } 
+        },
+        { "invalid_password_by_email": { 
+            "username": "tadeu3", "password": "invalidPassword", "email": "tadeu3@sdetunicorns.com", 
+            "errorMessage": "Error: The password you entered for the email address tadeu3@sdetunicorns.com is incorrect. Lost your password?" }
+        }
+    ]
+}
+

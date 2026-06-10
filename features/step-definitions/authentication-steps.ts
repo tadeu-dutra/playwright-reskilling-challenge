@@ -1,4 +1,19 @@
 import { Given, When, Then } from '@cucumber/cucumber';
+import users from '../../fixtures/users.json';
+
+type UserProfile = {
+    username: string,
+    password: string,
+    email: string
+}
+
+type UserType = 
+  | 'valid_user1'
+  | 'valid_user2'
+  | 'invalid_username'
+  | 'invalid_email'
+  | 'invalid_password_by_username'
+  | 'invalid_password_by_email';
 
 Given('I navigate to {string} page', async function (pageTitle: string) {
 
@@ -10,9 +25,22 @@ Given('I am on the login tab', async function () {
     await this.loginPage.isOnLoginPage();
 });
 
-When('I log in with valid credentials using username in the "Username or email address" field', async function () {
+When('I log in as {string} and authenticate by {string}', async function (user: string, authenticateBy: string) {
 
-    await this.loginPage.login(process.env.TEST_USERNAME, process.env.TEST_PASSWORD);
+    const foundUser = users.userData.find(u => user in u);
+    const userProfile = foundUser?.[user as UserType];
+
+    this.currentUser = userProfile;
+    this.authenticateBy = authenticateBy;
+    
+    await this.loginPage.login(
+        'email' ===  authenticateBy ? userProfile?.email : userProfile?.username, 
+        userProfile?.password);
+});
+
+Then('I should see error message', async function () {
+
+    await this.loginPage.verifyLoginErrorMessage(this.currentUser.errorMessage);
 });
 
 Then('I should be redirected to account dashboard', async function () {
@@ -22,7 +50,7 @@ Then('I should be redirected to account dashboard', async function () {
 
 Then('I should see welcome message', async function () {
 
-    await this.dashboardPage.verifyWelcomeMessage(`Hello ${process.env.TEST_USERNAME}`);
+    await this.dashboardPage.verifyWelcomeMessage(`Hello ${this.currentUser.username}`);
     await this.dashboardPage.verifyWelcomeMessage('edit your password and account details');
 });
 
@@ -46,11 +74,6 @@ When('I log in with a non-existent user in the username field', async function (
     await this.loginPage.login(process.env.TEST_NON_EXISTENT_USER, process.env.TEST_PASSWORD);
 });
 
-Then('I should see "Invalid username" error message', async function () {
-
-    await this.loginPage.verifyInvalidUsernameErrorMessage(process.env.TEST_NON_EXISTENT_USER);
-});
-
 Then('I should remain on login page', async function () {
 
     await this.loginPage.isOnLoginPage();
@@ -59,9 +82,4 @@ Then('I should remain on login page', async function () {
 When('I log in with an invalid password', async function () {
 
     await this.loginPage.login(process.env.TEST_USERNAME, process.env.TEST_INVALID_PASSWORD);
-});
-
-Then('I should see "Invalid password" error message', async function () {
-
-    await this.loginPage.verifyInvalidPasswordErrorMessage(process.env.TEST_USERNAME);
 });

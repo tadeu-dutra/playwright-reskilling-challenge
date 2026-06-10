@@ -9,27 +9,28 @@ Feature: User Login
     And I am on the login tab
 
   @authentication @login @positive @smoke
-  Scenario: Successful login with username
-    When I log in with valid credentials using username in the "Username or email address" field
+  Scenario Outline: Successful login with username
+    When I log in as "<user>" and authenticate by "<authenticateBy>"
     Then I should be redirected to account dashboard
     And I should see welcome message
     And I should be logged in successfully
 
-  @authentication @login @positive
-  Scenario: Successful login with email
-    When I log in with valid credentials using email address in the "Username or email address" field
-    Then I should be redirected to account dashboard
-    And I should see welcome message
-    And login should be successful with email
+    Examples:
+      | user           | authenticateBy |
+      | valid_user1    | email          |
+      | valid_user1    | username       |
+      | valid_user2    | email          |
+      | valid_user2    | username       |
 
   @authentication @login @negative
-  Scenario: Login with invalid username
-    When I log in with a non-existent user in the username field
-    Then I should see "Invalid username" error message
+  Scenario Outline: Login with invalid username
+    When I log in as "<user>" and authenticate by "<authenticateBy>"
+    Then I should see error message
     And I should remain on login page
 
-  @authentication @login @negative
-  Scenario: Login with invalid password
-    When I log in with an invalid password
-    Then I should see "Invalid password" error message
-    And I should remain on login page
+    Examples:
+      | user                         | authenticateBy |
+      | invalid_username             | username       |
+      | invalid_email                | email          |
+      | invalid_password_by_username | username       | 
+      | invalid_password_by_email    | email          |

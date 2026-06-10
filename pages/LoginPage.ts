@@ -39,18 +39,13 @@ export class LoginPage {
     }
 
     async login(usernameOrEmail: string, password: string) {
+
         await this.usernameInput.fill(usernameOrEmail);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
     }
 
-    async verifyInvalidUsernameErrorMessage(nonexistentuser: string) {
-        const errorMessage = `Error: The username ${nonexistentuser} is not registered on this site`;
-        await expect(this.page.getByText(errorMessage)).toBeVisible();
-    }
-
-    async verifyInvalidPasswordErrorMessage(username: string) {
-        const errorMessage = `Error: The password you entered for the username ${username} is incorrect.`;
+    async verifyLoginErrorMessage(errorMessage: string) {
         await expect(this.page.getByText(errorMessage)).toBeVisible();
     }
 }
