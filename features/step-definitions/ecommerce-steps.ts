@@ -90,11 +90,6 @@ Given('I add the product {string} to the cart', async function (productName) {
     await this.shopPage.addProductToCart(productName);
 });
 
-Then('I should see the details of the product {string} in the cart', async function (productName) {
-
-    await this.cartPage.verifyProductDetails(productName);
-});
-
 Then('the item price should be {string}', async function (price) {
 
     await this.cartPage.verifyPriceInCart(price);
