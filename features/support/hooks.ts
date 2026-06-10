@@ -1,12 +1,28 @@
 import 'dotenv/config';
-import { chromium } from 'playwright';
-import { Before, After, AfterStep, Status }  from '@cucumber/cucumber';
+import { chromium, Browser } from 'playwright';
+import { BeforeAll, Before, BeforeStep, AfterAll, After, AfterStep, Status }  from '@cucumber/cucumber';
 import { PageObjectsManager } from '../../pages/PageObjectsManager';
+
+const STEP_LOGGING = process.env.STEP_LOGGING === 'true';
+const SCENARIO_LOGGING = process.env.SCENARIO_LOGGING === 'true';
+
+let browser: Browser;
+
+BeforeAll(async function () {
+    browser = await chromium.launch({
+        headless: false
+    });
+});
+
+AfterAll(async function () {
+    await browser?.close();
+});
 
 Before(async function () {
 
-    this.browser = await chromium.launch({ headless: false });
-    this.context = await this.browser.newContext({ baseURL: process.env.BASE_URL! });
+    this.scenarioStart = Date.now();
+
+    this.context = await browser.newContext({ baseURL: process.env.BASE_URL });
     this.page = await this.context.newPage();
 
     this.pageObjectsManager = new PageObjectsManager(this.page);
@@ -17,19 +33,35 @@ Before(async function () {
     this.cartPage = this.pageObjectsManager.getCartPage();
 });
 
-After(async function () {
+After(async function ({ pickle, result }) {
 
-    if (this.page)
-        await this.page.close();
-    if (this.context)
-        await this.context.close();
-    if (this.browser)
-        await this.browser.close();
+    await this.page?.close();
+    await this.context?.close();
+    
+    if (SCENARIO_LOGGING) {
+
+        const duration = Date.now() - this.scenarioStart;
+        console.log(`[SCENARIO] ${pickle.name} | ${result?.status} | ${duration}ms`);
+    }
 });
 
-AfterStep(async function ({ result }) {
+BeforeStep(async function () {
+
+    if (STEP_LOGGING) {
+        this.stepStartTime = Date.now();
+    }
+});
+
+AfterStep(async function ({ pickleStep, result }) {
 
     if (result.status === Status.FAILED) {
         await this.page.screenshot({ path: `screenshots/screenshot-${Date.now()}.png` });
     }
+
+    if (!STEP_LOGGING) {
+        return;
+    }
+
+    const duration = Date.now() - this.stepStartTime;
+    console.log(`[STEP] ${pickleStep.text} - ${result?.status} - ${duration}ms`);
 });
