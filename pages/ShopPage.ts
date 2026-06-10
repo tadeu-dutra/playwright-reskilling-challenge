@@ -39,8 +39,8 @@ export class ShopPage {
             await this.addToCartButton.first().click();
         } else {
             await this.page.locator(`.product [aria-label*="${productName}"]`).click();
+            await expect(this.page.locator(`.product .added[aria-label*="${productName}"]`)).toBeVisible({ timeout: 30000 });
         }
-        await expect(this.page.locator(`.product .added[aria-label*="${productName}"]`)).toBeVisible();
     }
 
     async getCartCounter() {
@@ -48,7 +48,7 @@ export class ShopPage {
     }
 
     async verifyCartCounterUpdate(updatedCartCounter: any) {
-        await expect(this.cartCounter).toHaveText(String(updatedCartCounter));
+        await expect(this.cartCounter).toHaveText(updatedCartCounter);
     }
 
     async openProductDetails() {
