@@ -3,14 +3,14 @@ import { chromium, Browser } from 'playwright';
 import { BeforeAll, Before, BeforeStep, AfterAll, After, AfterStep, Status }  from '@cucumber/cucumber';
 import { PageObjectsManager } from '../../pages/PageObjectsManager';
 
-const STEP_LOGGING = process.env.STEP_LOGGING === 'true';
-const SCENARIO_LOGGING = process.env.SCENARIO_LOGGING === 'true';
+const IS_STEP_LOGGING = process.env.IS_STEP_LOGGING === 'true';
+const IS_SCENARIO_LOGGING = process.env.IS_SCENARIO_LOGGING === 'true';
 
 let browser: Browser;
 
 BeforeAll(async function () {
     browser = await chromium.launch({
-        headless: false
+        headless: process.env.IS_HEADLESS !== 'false'
     });
 });
 
@@ -38,7 +38,7 @@ After(async function ({ pickle, result }) {
     await this.page?.close();
     await this.context?.close();
     
-    if (SCENARIO_LOGGING) {
+    if (IS_SCENARIO_LOGGING) {
 
         const duration = Date.now() - this.scenarioStart;
         console.log(`[SCENARIO] ${pickle.name} | ${result?.status} | ${duration}ms`);
@@ -47,7 +47,7 @@ After(async function ({ pickle, result }) {
 
 BeforeStep(async function () {
 
-    if (STEP_LOGGING) {
+    if (IS_STEP_LOGGING) {
         this.stepStartTime = Date.now();
     }
 });
@@ -58,7 +58,7 @@ AfterStep(async function ({ pickleStep, result }) {
         await this.page.screenshot({ path: `screenshots/screenshot-${Date.now()}.png` });
     }
 
-    if (!STEP_LOGGING) {
+    if (!IS_STEP_LOGGING) {
         return;
     }
 
