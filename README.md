@@ -5,8 +5,8 @@ A comprehensive end-to-end test automation framework built with **Playwright**, 
 ## 📋 Overview
 
 This test automation suite covers two main domains:
-- **Authentication** – User login, logout, and credential validation
-- **E-commerce** – Shopping cart management, product selection, and checkout workflows
+- **Authentication** – User login and credential validation
+- **E-commerce** – Shopping cart management and product selection
 
 The framework uses the **Page Object Model** pattern for maintainability and scalability, ensuring tests remain decoupled from UI changes.
 
@@ -19,25 +19,32 @@ reskilling-challenge-1/
 │   │   └── user_login.feature       # Authentication test scenarios
 │   ├── ecommerce/                   # Shopping and checkout scenarios
 │   │   └── shopping_cart_management.feature
+│   ├── step-definitions/             # Cucumber step implementations
+│   │   ├── authentication-steps.ts  # Steps for authentication scenarios
+│   │   └── ecommerce-steps.ts       # Steps for e-commerce scenarios
 │   └── support/                      # Test support and lifecycle
-│       ├── hooks.ts                 # Before/After scenario hooks
-│       └── test-config.ts           # Configuration management
+│       ├── hooks.ts                 # BeforeAll/Before/After/AfterAll lifecycle hooks
+│       └── test-config.ts           # Sets Cucumber default step timeout (30s)
+│
+├── fixtures/                          # Static test data
+│   └── users.json                   # User profiles for authentication tests
 │
 ├── pages/                             # Page Object Model classes
 │   ├── LoginPage.ts                 # Login page interactions
+│   ├── DashboardPage.ts             # User dashboard interactions
 │   ├── ShopPage.ts                  # Product shop page
+│   ├── ProductDetailsPage.ts        # Product details page (PDP)
 │   ├── CartPage.ts                  # Shopping cart page
-│   ├── DashboardPage.ts             # User dashboard
-│   └── PageObjectsManager.ts        # Page object factory
+│   └── PageObjectsManager.ts        # Factory for page object instantiation
 │
-├── tests/                             # Playwright standard tests
+├── tests/                             # Playwright native tests
 │   └── example.spec.ts              # Playwright example test
 │
-├── playwright.config.ts              # Playwright configuration
+├── playwright.config.ts              # Playwright configuration (browsers, retries)
+├── cucumber.json                     # Cucumber paths, require, format, and timeout
 ├── tsconfig.json                     # TypeScript configuration
 ├── package.json                      # Project dependencies
-├── .env                              # Environment variables (credentials, URLs)
-└── cucumber.json                     # Cucumber reporter config
+└── .env.example                      # Environment variable template
 ```
 
 ## 🚀 Getting Started
@@ -59,156 +66,214 @@ reskilling-challenge-1/
    npm install
    ```
 
-3. **Configure environment variables**
-   - Make a copy of the `.env.example` file and save it as `.env` with your test credentials:
-     ```env
-     BASE_URL=https://practice.sdetunicorns.com
-     TEST_USERNAME=your_test_user
-     TEST_PASSWORD=your_test_password
-     TEST_EMAIL_ADDRESS=your_test_email
-     ```
+3. **Install Playwright browsers**
+   ```bash
+   npx playwright install
+   ```
+
+4. **Configure environment variables**
+   Copy `.env.example` to `.env` and adjust as needed:
+   ```bash
+   cp .env.example .env
+   ```
 
 ## ⚙️ Configuration
 
 ### Environment Variables (`.env`)
 
-The following variables are required for test execution:
-
-| Variable | Purpose | Example |
+| Variable | Purpose | Default |
 |----------|---------|---------|
 | `BASE_URL` | Target application URL | `https://practice.sdetunicorns.com` |
-| `TEST_USERNAME` | Default test account username | `tadeu1` |
-| `TEST_PASSWORD` | Default test account password | `SecurePass123!` |
-| `TEST_EMAIL_ADDRESS` | Test account email | `tadeu1@sdetunicorns.com` |
-| `TEST_USERNAME_1`, `TEST_USERNAME_2`, `TEST_USERNAME_3` | Parallel execution accounts | `tadeu1`, `tadeu2`, `tadeu3` |
-| `TEST_NON_EXISTENT_USER` | Invalid user for negative tests | `nonexistentuser` |
-| `TEST_INVALID_PASSWORD` | Invalid password for negative tests | `invalidPassword` |
+| `IS_HEADLESS` | Run browser in headless mode | `true` |
+| `IS_STEP_LOGGING` | Log each step name and duration | `true` |
+| `IS_SCENARIO_LOGGING` | Log each scenario name, status and duration | `true` |
 
-**Note:** Multiple test accounts are configured to prevent conflicts during parallel test execution.
+> **Note:** Test credentials are not read from environment variables. All user profiles (valid users, invalid credentials, expected error messages) are defined in [`fixtures/users.json`](fixtures/users.json).
+
+### Test Data (`fixtures/users.json`)
+
+The `fixtures/users.json` file contains all user profiles consumed by the authentication step definitions:
+
+| Key | Description |
+|-----|-------------|
+| `valid_user1`, `valid_user2` | Valid accounts for positive login tests |
+| `invalid_username` | Non-existent username for negative tests |
+| `invalid_email` | Non-existent email for negative tests |
+| `invalid_password_by_username` | Valid user with wrong password (username login) |
+| `invalid_password_by_email` | Valid user with wrong password (email login) |
+
+Each profile includes `username`, `password`, `email`, and (for invalid cases) the expected `errorMessage`.
 
 ## 🧪 Running Tests
 
 ### Run Cucumber Tests
 ```bash
-npm run cucumber
+npx cucumber-js
 ```
 
-### Run Playwright Tests
-```bash
-npm run playwright
-```
-
-### Run All Tests
-```bash
-npm run test
-```
-
-### Run Tests in Headed Mode (see browser)
-```bash
-npm run test:headed
-```
-
-### Run Specific Feature File
+### Run a Specific Feature File
 ```bash
 npx cucumber-js features/authentication/user_login.feature
 ```
 
-### Generate HTML Reports
-After test execution, reports are available in:
-- **Playwright Report:** `playwright-report/`
-- **Cucumber Report:** `reports/`
-- **Screenshots:** `screenshots/` (on failure)
-- **Test Results:** `test-results/`
+### Run Cucumber Tests by Tag
+```bash
+npx cucumber-js --tags "@smoke"
+npx cucumber-js --tags "@authentication"
+npx cucumber-js --tags "@ecommerce"
+```
+
+### Run Playwright Tests
+```bash
+npx playwright test
+```
+
+### Run Playwright Tests in Headed Mode
+```bash
+npx playwright test --headed
+```
+
+### Run Playwright Tests on a Specific Browser
+```bash
+npx playwright test --project=chromium
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+```
+
+## 📊 Reports
+
+After Cucumber test execution, reports are written to the `reports/` directory:
+- **HTML Report:** `reports/cucumber.html`
+- **JSON Report:** `reports/cucumber.json`
+- **Screenshots:** `screenshots/` (captured automatically on step failure)
+
+After Playwright test execution:
+- **HTML Report:** `playwright-report/`
+- **Traces:** `test-results/` (captured on first retry)
 
 ## 📖 Test Scenarios
 
 ### Authentication Tests
 Located in `features/authentication/user_login.feature`
 
-Covers:
-- Valid user login
-- Invalid credentials handling
-- Non-existent user scenarios
-- Session management
+Tags: `@authentication`, `@login`
+
+| Scenario | Tag | Covers |
+|----------|-----|--------|
+| Successful login with username | `@positive @smoke` | Login via username or email, redirect to dashboard, welcome message |
+| Login with invalid credentials | `@negative` | Non-existent username/email, wrong password — verifies error messages |
 
 ### E-commerce Tests
 Located in `features/ecommerce/shopping_cart_management.feature`
 
-Covers:
-- Product browsing and selection
-- Add to cart functionality
-- Cart management (update quantities, remove items)
-- Checkout workflows
+Tags: `@ecommerce`, `@cart`
+
+| Scenario | Covers |
+|----------|--------|
+| Add single product from PLP | Cart icon counter updates after adding a product from the shop listing |
+| Add single product from PDP | Confirmation message and counter update after adding from product details page |
+| Show all details for products in cart | Verifies images, names, prices, quantity selectors, and remove buttons |
+| Show correct price for each product | Data-table driven price verification per product in cart |
+| Show expected price after adding a product | Parameterised outline verifying per-product price in cart |
 
 ## 🔧 Framework Components
 
-### Page Object Model (`pages/`)
-- **LoginPage.ts** – Login form interactions and validation
-- **ShopPage.ts** – Product catalog and selection
-- **CartPage.ts** – Shopping cart operations
-- **DashboardPage.ts** – User dashboard interactions
-- **PageObjectsManager.ts** – Factory pattern for page object instantiation
+### Page Objects (`pages/`)
+
+| File | Responsibility |
+|------|---------------|
+| `LoginPage.ts` | Navigate to My Account, perform login, verify error messages |
+| `DashboardPage.ts` | Verify dashboard content, welcome message, and navigate to shop |
+| `ShopPage.ts` | Add products to cart (single / multiple / by name), get cart counter |
+| `ProductDetailsPage.ts` | Verify product summary and confirmation message on PDP |
+| `CartPage.ts` | Verify table rows, images, names/prices, quantity selectors, remove buttons, and price values |
+| `PageObjectsManager.ts` | Factory that instantiates and exposes all page objects |
 
 ### Test Support (`features/support/`)
-- **hooks.ts** – BeforeAll, Before, After, AfterAll lifecycle management
-- **test-config.ts** – Centralized test configuration and helpers
 
-### Configuration Files
-- **playwright.config.ts** – Playwright-specific settings (timeouts, viewport, retries)
-- **tsconfig.json** – TypeScript compiler options
-- **cucumber.json** – Cucumber report formatting
+| File | Responsibility |
+|------|---------------|
+| `hooks.ts` | Launches Chromium browser (`BeforeAll`), creates browser context/page and wires all page objects (`Before`), closes page/context (`After`), captures screenshot on step failure (`AfterStep`), closes browser (`AfterAll`) |
+| `test-config.ts` | Sets Cucumber default step timeout to 30 seconds |
+
+### Step Definitions (`features/step-definitions/`)
+
+| File | Responsibility |
+|------|---------------|
+| `authentication-steps.ts` | Given/When/Then steps for login scenarios; loads user profiles from `fixtures/users.json` |
+| `ecommerce-steps.ts` | Given/When/Then steps for shopping cart scenarios |
 
 ## 💡 Key Features
 
-✅ **BDD Framework** – Gherkin feature files for readable test scenarios  
-✅ **Page Object Model** – Maintainable and DRY test code  
-✅ **TypeScript** – Type-safe test automation  
-✅ **Parallel Execution** – Multiple accounts configured for concurrent tests  
-✅ **Screenshots on Failure** – Automatic failure documentation  
-✅ **HTML Reports** – Comprehensive test reports with Playwright and Cucumber reporters  
-✅ **Environment Management** – Easy credential and URL configuration  
+✅ **BDD Framework** – Gherkin feature files for readable, business-facing test scenarios  
+✅ **Page Object Model** – Maintainable and reusable page interaction layer  
+✅ **TypeScript** – Type-safe test automation with strict typing  
+✅ **Fixtures-based Test Data** – User profiles centralised in `fixtures/users.json`  
+✅ **Screenshot on Failure** – Automatic screenshot captured after any failed step  
+✅ **Step & Scenario Logging** – Configurable console output with timing per step and scenario  
+✅ **Multi-browser Support** – Playwright config targets Chromium, Firefox, and WebKit  
+✅ **HTML & JSON Reports** – Cucumber HTML/JSON reports generated after each run  
 
 ## 📝 Writing New Tests
 
 ### Adding a Cucumber Scenario
-1. Create or edit a `.feature` file in `features/`
-2. Define your Gherkin scenario
-3. Implement step definitions in corresponding step file
-4. Use Page Objects for element interactions
+
+1. Create or edit a `.feature` file under `features/`
+2. Define your Gherkin scenario with the appropriate tags
+3. Implement step definitions in a corresponding file under `features/step-definitions/`
+4. Use page objects (via `this.*` from `hooks.ts`) for element interactions
 
 **Example:**
 ```gherkin
-Scenario: User adds product to cart
-  Given user is on the shop page
-  When user adds product "Product Name" to cart
-  Then cart should show 1 item
+@ecommerce @cart @positive
+Scenario: User removes a product from the cart
+  Given I have added 1 products to my cart
+  When I navigate to the cart page
+  And I remove the item from the cart
+  Then the cart should be empty
 ```
 
 ### Creating a New Page Object
+
 ```typescript
 import { Page } from '@playwright/test';
 
-export class MyPage {
+export class CheckoutPage {
   constructor(private page: Page) {}
-  
-  async navigateTo() {
-    await this.page.goto('/my-page');
-  }
-  
-  async clickElement(selector: string) {
-    await this.page.click(selector);
+
+  async verifyOrderSummaryIsVisible() {
+    await this.page.locator('.order-summary').waitFor({ state: 'visible' });
   }
 }
+```
+
+Register it in `PageObjectsManager.ts`:
+```typescript
+import { CheckoutPage } from './CheckoutPage';
+
+// In constructor:
+this.checkoutPage = new CheckoutPage(page);
+
+// Add getter:
+getCheckoutPage() {
+  return this.checkoutPage;
+}
+```
+
+And wire it in `hooks.ts` inside the `Before` hook:
+```typescript
+this.checkoutPage = this.pageObjectsManager.getCheckoutPage();
 ```
 
 ## 🐛 Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| Tests fail with "BASE_URL not found" | Ensure `.env` file exists with `BASE_URL` configured |
-| Browser not launching | Install Playwright browsers: `npx playwright install` |
-| Port conflicts | Change Playwright config or close existing processes |
-| Timeout errors | Increase timeout in `playwright.config.ts` |
+| `BASE_URL` not found | Ensure `.env` file exists with `BASE_URL` set |
+| Browser not launching | Run `npx playwright install` to install browser binaries |
+| Cucumber steps not found | Verify the step file path is covered by the `require` globs in `cucumber.json` |
+| Timeout errors | Increase the timeout in `features/support/test-config.ts` or in `cucumber.json` |
+| Screenshots not saved | Ensure the `screenshots/` directory exists or is created before the test run |
 
 ## 📚 Resources
 
@@ -219,7 +284,3 @@ export class MyPage {
 ## 📄 License
 
 ISC
-
-## 👤 Author
-
-Reskilling Challenge Team
